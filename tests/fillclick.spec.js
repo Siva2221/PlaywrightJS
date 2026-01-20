@@ -61,12 +61,20 @@ test('Fill and click',async ({browser},testInfo)=>
    
     //Switching to other tab
      await page.bringToFront();
-    //Handling popup
+    
+     //Handling popup
     const [newPopup]=await Promise.all([
     page.waitForEvent('popup'),
     popup.click(),
     ]);
-    
-    const popuptitle=await newPopup.title();
+     const popuptitle=await newPopup.title();
      console.log(popuptitle);
+
+     //Drop down
+     await page.bringToFront();
+     const dropDownButton=page.locator("button[class='dropbtn']");
+     await dropDownButton.hover();
+     const dropDownContent=page.locator("div[class='dropdown-content']>a");
+     await page.getByRole('link',{name: 'Laptops'}).click();
+     
 });
